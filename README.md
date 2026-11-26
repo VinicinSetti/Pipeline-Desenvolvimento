@@ -1,5 +1,7 @@
 # Multi-Agent Development Pipeline
 
+**Português** | [English](README.en.md)
+
 Orquestrador local em Go para Claude Code planejar e revisar tarefas executadas
 por até três Codex em Git Worktrees. SQLite mantém a fila e os leases; AI Memory
 fornece o contexto compartilhado por sua interface MCP oficial.
