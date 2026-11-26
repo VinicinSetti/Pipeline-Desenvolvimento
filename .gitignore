@@ -1,0 +1,11 @@
+/.pipeline/
+/bin/
+/.cache/
+/data/
+/pipeline.yaml
+*.db-shm
+*.db-wal
+.pipeline/
+pipeline.yaml
+/refs/
+.DS_Store

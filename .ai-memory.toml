@@ -1,0 +1,9 @@
+workspace = "default"
+project = "pipeline-desenvolvimento"
+
+[capture]
+ignore_paths = [".env", ".env.*", "secrets/**", ".pipeline/**", "pipeline.yaml"]
+
+[briefing]
+inject_on_session_start = "true"
+max_chars = 4000

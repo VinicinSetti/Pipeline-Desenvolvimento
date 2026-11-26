@@ -1,0 +1,57 @@
+pipeline:
+  name: multi-agent-pipeline
+  mode: hybrid
+project:
+  repository: ..
+  branch: "" # detecta a branch atual no início
+orchestrator:
+  provider: claude-code
+  review_required: true
+workers:
+  provider: codex
+  executable: codex
+  max_concurrent: 3
+  timeout_minutes: 30
+  max_retries: 2
+  sandbox: workspace-write
+scheduler:
+  enabled: true
+  poll_interval_seconds: 2
+  lease_duration_seconds: 60
+  heartbeat_interval_seconds: 10
+execution:
+  isolation: git-worktree
+  auto_merge: false
+  require_clean_base: true
+  preserve_failed_worktrees: true
+  worktrees: ../.pipeline/worktrees
+  allow_commits: false
+memory:
+  provider: ai-memory
+  enabled: true
+  required: false
+  executable: ai-memory
+  url: http://127.0.0.1:49374/mcp
+  workspace: default
+  project: multi-agent-pipeline
+  timeout_seconds: 10
+  max_context_bytes: 16384
+database:
+  driver: sqlite
+  path: ../.pipeline/pipeline.db
+api:
+  host: 127.0.0.1
+  port: 8765
+  token_file: ../.pipeline/api.token
+logging:
+  level: info
+  format: json
+  directory: ../.pipeline/logs
+  max_bytes: 8388608
+  retention_days: 30
+validation:
+  require_tests: true
+  require_review: true
+  commands:
+    - [go, test, ./...]
+  timeout_seconds: 300

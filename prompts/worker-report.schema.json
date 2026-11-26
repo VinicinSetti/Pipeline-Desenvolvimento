@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "execution_id", "summary", "implementation_status", "modified_files", "tests_executed", "issues", "recommendations"],
+  "properties": {
+    "task_id": {"type":"string"}, "execution_id": {"type":"string"}, "summary": {"type":"string", "minLength":1},
+    "implementation_status": {"type":"string", "enum":["COMPLETED","PARTIAL","FAILED"]},
+    "modified_files": {"type":"array", "items":{"type":"string"}},
+    "tests_executed": {"type":"array", "items":{"type":"string"}},
+    "issues": {"type":"array", "items":{"type":"string"}},
+    "recommendations": {"type":"array", "items":{"type":"string"}}
+  }
+}

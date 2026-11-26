@@ -1,0 +1,3 @@
+.pipeline/
+pipeline.yaml
+.claude/settings.local.json
